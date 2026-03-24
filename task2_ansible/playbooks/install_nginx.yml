@@ -1,0 +1,53 @@
+---
+- name: Install and configure nginx on private web servers
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  handlers:
+    - name: Restart nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+
+  tasks:
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Ensure nginx is installed
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Deploy nginx test page
+      ansible.builtin.template:
+        src: ../templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Restart nginx
+
+    - name: Ensure nginx is enabled and running
+      ansible.builtin.service:
+        name: nginx
+        enabled: true
+        state: started
+
+    - name: Check nginx over localhost
+      ansible.builtin.uri:
+        url: http://127.0.0.1
+        return_content: true
+      register: nginx_check
+      changed_when: false
+
+    - name: Validate nginx response
+      ansible.builtin.assert:
+        that:
+          - nginx_check.status == 200
+          - inventory_hostname in nginx_check.content
+          - yc_instance_name in nginx_check.content
+        fail_msg: "Nginx validation failed on {{ inventory_hostname }}"
+

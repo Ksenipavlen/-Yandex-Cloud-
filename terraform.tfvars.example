@@ -1,0 +1,9 @@
+project_name    = "yc-demo"
+zone            = "ru-central1-a"
+cloud_id        = "b1gkuj2nvfh6ga617def"
+folder_id       = "b1g40t5tjgg3sgimf1ld"
+ssh_public_key  = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJOgSXVsVfKrQd9HEiX7ld8MMGJa1G6y4lpStIxxAfBY ksenipavlen@gmail.com"
+allowed_ssh_cidrs = [
+  "144.124.251.212/32",
+]
+

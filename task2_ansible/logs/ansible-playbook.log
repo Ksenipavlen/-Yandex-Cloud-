@@ -1,0 +1,45 @@
+
+PLAY [Install and configure nginx on private web servers] **********************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web-a]
+ok: [web-b]
+
+TASK [Update apt cache] ********************************************************
+ok: [web-b]
+ok: [web-a]
+
+TASK [Ensure nginx is installed] ***********************************************
+ok: [web-b]
+ok: [web-a]
+
+TASK [Deploy nginx test page] **************************************************
+changed: [web-b]
+changed: [web-a]
+
+TASK [Ensure nginx is enabled and running] *************************************
+ok: [web-b]
+ok: [web-a]
+
+TASK [Check nginx over localhost] **********************************************
+ok: [web-b]
+ok: [web-a]
+
+TASK [Validate nginx response] *************************************************
+ok: [web-a] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+ok: [web-b] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+RUNNING HANDLER [Restart nginx] ************************************************
+changed: [web-b]
+changed: [web-a]
+
+PLAY RECAP *********************************************************************
+web-a                      : ok=8    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web-b                      : ok=8    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

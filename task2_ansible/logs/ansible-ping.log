@@ -1,0 +1,8 @@
+web-b | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+web-a | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}

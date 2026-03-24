@@ -1,0 +1,14 @@
+web-b | CHANGED | rc=0 >>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>web-b</title>
+</head>
+web-a | CHANGED | rc=0 >>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>web-a</title>
+</head>

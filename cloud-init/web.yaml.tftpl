@@ -1,0 +1,26 @@
+#cloud-config
+package_update: true
+packages:
+  - nginx
+
+write_files:
+  - path: /tmp/index.html
+    permissions: "0644"
+    content: |
+      <!doctype html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>${server_name}</title>
+      </head>
+      <body>
+        <h1>${page_title}</h1>
+        <p>Provisioned by Terraform in Yandex Cloud.</p>
+        <p>Host: ${server_name}</p>
+      </body>
+      </html>
+
+runcmd:
+  - mv /tmp/index.html /var/www/html/index.html
+  - systemctl enable nginx
+  - systemctl restart nginx
